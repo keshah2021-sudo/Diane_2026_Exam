@@ -1,0 +1,21 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: diane-bmi-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: diane-bmi
+  template:
+    metadata:
+      labels:
+        app: diane-bmi
+    spec:
+      containers:
+        - name: diane-bmi-container
+          image: iganze/diane-bmi-calculator:v1
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3000
